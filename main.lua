@@ -3,7 +3,9 @@
 
 
 
-
+-- ==========================================
+-- 1. ПЕРЕВОД ВСЕХ 15 УРОВНЕЙ И ЗВЁЗД
+-- ==========================================
 smlua_text_utils_course_acts_replace(COURSE_BOB, " 1 КАРЬЕР БОБ-ОМБОВ",
     "ЦАРЬ ГОРЫ", "ЗАБЕГ С КУПОЙ-СКОРОХОДОМ", "ПОЛЁТ НА ПАРЯЩИЙ ОСТРОВ",
     "НАЙДИ 8 КРАСНЫХ МОНЕТОК", "МАРИО ВЗЛЕТАЕТ В НЕБО", "ЧТО СПРЯТАНО ЗА РЕШЁТКОЙ НА ЦЕПИ?")
@@ -64,6 +66,7 @@ smlua_text_utils_course_acts_replace(COURSE_RR, " 15 РАДУЖНЫЙ КРУИЗ
     "ВВЕРХ ПО РАДУГЕ", "ДВОРЕЦ В НЕБЕСАХ", "КРАСНЫЕ МОНЕТКИ В ЛАБИРИНТЕ",
     "ТУДА-СЮДА КАЧАЯСЬ", "КОВАРНЫЕ ТРЕУГОЛЬНИКИ", "ГДЕ-ТО НАД РАДУГОЙ")
 	
+	-- Перевод секретных уровней (Боузеры, горка Пич, переключатели кепок)
 smlua_text_utils_secret_star_replace(COURSE_BITDW, "   БОУЗЕР В ТЁМНОМ МИРЕ")
 smlua_text_utils_secret_star_replace(COURSE_BITFS, "   БОУЗЕР В ОГНЕННОМ МОРЕ")
 smlua_text_utils_secret_star_replace(COURSE_BITS,  "   БОУЗЕР В НЕБЕСАХ")
@@ -74,6 +77,10 @@ smlua_text_utils_secret_star_replace(COURSE_VCUTM, "   РОВ ПРОЗРАЧНО
 smlua_text_utils_secret_star_replace(COURSE_WMOTR, "   КРЫЛАТЫЙ МАРИО НАД РАДУГОЙ")
 smlua_text_utils_secret_star_replace(COURSE_SA,    "   ТАЙНЫЙ АКВАРИУМ")
 
+
+-- ==========================================
+-- 2. ТАБЛИЦА РУССКИХ ДИАЛОГОВ (ЧАСТЬ 1)
+-- ==========================================
 local dialogs = {
     [DIALOG_000] = {
         "Ух ты! Ты попал прямо на поле боя. Найди звёзды силы, которые Боузер спрятал внутри рисованных миров.",
@@ -566,60 +573,85 @@ local dialogs = {
 	"Не входить! Да-да, это я тебе! Каждого, кто войдёт в эту пещеру без моего разрешения, ждут огромные неприятности. --Капитан"
 	}
 	}
-
+-- ==========================================
+-- 3. ОЧИСТКА ОРИГИНАЛЬНОГО ТЕКСТА В ДВИЖКЕ
+-- ==========================================
+-- Подменяем текст всех обычных диалогов на пробел и уводим стандартное окно за экран (Y = -100),
+-- чтобы игра не ломала камеру в кат-сценах, но не показывала старый текст.
 for id, _ in pairs(dialogs) do
     smlua_text_utils_dialog_replace(id, 1, 1, 30, -100, " ")
 end
 
 local choice_dialogs = {
-    [DIALOG_005] = "Привет, Марио! Ты что, правда победил короля Боб-омба? Классно! Какой ты сильный, оказывается! И быстрый. ...Не настолько? Сможешь, например, меня, самого Купу-скорохода, обогнать? Я вот не думаю. Не хочешь устроить забег на вершину горы короля Боб-омба? На счёт «три» стартуем! Раз, два... (Выбери: < ТРИ! / НЕ СЕЙЧАС >)",
-    [DIALOG_009] = "Давно не виделись! Да уж, каким же ты быстрым стал! После проигрыша в прошлом забеге я кое-что сам не свой. Не хочешь устроить реванш в этом огромном мире? Финиш будет в Ветреной долине. Итак. Раз, два... (Выбери: < ТРИ! / НЕ СЕЙЧАС >)",
-    [DIALOG_010] = "Ты наступил на переключатель Крылатой кепки! Теперь её можно найти в небесах и в любом красном блоке. Хочешь сохраниться? (Выбери: < ДА / НЕТ >)",
-    [DIALOG_011] = "Ты наступил на переключатель Металлической кепки! Теперь Марио становится очень тяжёлым и неуязвимым. Такие кепки можно найти в любом зелёном блоке. Хочешь сохраниться? (Выбери: < ДА / НЕТ >)",
-    [DIALOG_012] = "Ты наступил на переключатель Прозрачной кепки. Теперь Марио становится невидимым. Такие кепки можно найти в любом синем блоке. Хочешь сохраниться? (Выбери: < ДА / НЕТ >)",
-    [DIALOG_013] = "Ты собрал 100 монеток! Марио получил дополнительную силу. Хочешь сохраниться? (Выбери: < ДА / НЕТ >)",
-    [DIALOG_014] = "Ух ты! Ещё одна Звезда Силы! Марио стал более храбрым и сильным. Хочешь сохраниться? (Выбери: < ДА / НЕ СЕЙЧАС >)",
+    [DIALOG_005] = "Привет, Марио! Ты что, правда победил короля Боб-омба? Классно! Какой ты сильный, оказывается! И быстрый. ...Не настолько? Сможешь, например, меня, самого Купу-скорохода, обогнать? Я вот не думаю. Не хочешь устроить забег на вершину горы короля Боб-омба? На счёт \"три\" стартуем! Раз, два...",
+    [DIALOG_009] = "Давно не виделись! Да уж, каким же ты быстрым стал! После проигрыша в прошлом забеге я кое-что сам не свой. Не хочешь устроить реванш в этом огромном мире? Финиш будет в Ветреной долине. Итак. Раз, два...",
+    [DIALOG_010] = "Ты наступил на переключатель Крылатой кепки! Теперь её можно найти в небесах и в любом красном блоке. Хочешь сохраниться?",
+    [DIALOG_011] = "Ты наступил на переключатель Металлической кепки! Теперь Марио становится очень тяжёлым и неуязвимым. Такие кепки можно найти в любом зелёном блоке. Хочешь сохраниться?",
+    [DIALOG_012] = "Ты наступил на переключатель Прозрачной кепки. Теперь Марио становится невидимым. Такие кепки можно найти в любом синем блоке. Хочешь сохраниться?",
+    [DIALOG_013] = "Ты собрал 100 монеток! Марио получил дополнительную силу. Хочешь сохраниться?",
+    [DIALOG_014] = "Ух ты! Ещё одна Звезда Силы! Марио стал более храбрым и сильным. Хочешь сохраниться?",
     [DIALOG_025] = "Эта дверь откроется от силы 3 звёзд.",
     [DIALOG_026] = "Эта дверь откроется от силы 8 звёзд.",
     [DIALOG_027] = "Эта дверь откроется от силы 30 звёзд.",
     [DIALOG_028] = "Эта дверь откроется от силы 50 звёзд.",
-    [DIALOG_029] = "Чтобы разгадать тайну «бесконечной» лестницы, нужно 70 Звёзд Силы! Буа-ха-ха-ха!",
-    [DIALOG_055] = "Я чемпион мира по скоростному спуску!!! Я хоть и крупный, но очень быстрый! Как насчёт гонки? На старт, внимание... (Выбери: < МАРШ! / НЕ ХОЧУ >)",
-    [DIALOG_079] = "Ай-ай! Отпусти! У, и, и! Я просто дразнил тебя! Давай меняться: ты отпускаешь меня, а я даю тебе взамен кое-что ценное. Ну что, согласен? (Выбери: < ПУСТИТЬ / ДЕРЖАТЬ >)",
-    [DIALOG_164] = "Марио! Привет, дружище! Я давно ни с кем не катался, поэтому немного потерял форму. Но от гонки я никогда не откажусь! Ну что, ты не против? На старт, внимание... (Выбери: < МАРШ! / НЕ СЕЙЧАС >)"
+    [DIALOG_029] = "Чтобы разгадать тайну \"бесконечной\" лестницы, нужно 70 Звёзд Силы! Буа-ха-ха-ха!",
+    [DIALOG_055] = "Я чемпион мира по скоростному спуску!!! Я хоть и крупный, но очень быстрый! Как насчёт гонки? На старт, внимание...",
+    [DIALOG_079] = "Ай-ай! Отпусти! У, и, и! Я просто дразнил тебя! Давай меняться: ты отпускаешь меня, а я даю тебе взамен кое-что ценное. Ну что, согласен?",
+    [DIALOG_164] = "Марио! Привет, дружище! Я давно ни с кем не катался, поэтому немного потерял форму. Но от гонки я никогда не откажусь! Ну что, ты не против? На старт, внимание..."
 }
 
-smlua_text_utils_dialog_replace(DIALOG_005, 1, 1, 90, 75, "   GO!     NO")
-smlua_text_utils_dialog_replace(DIALOG_009, 1, 1, 90, 75, "   GO!     NO")
-smlua_text_utils_dialog_replace(DIALOG_010, 1, 1, 90, 75, "   YES     NO")
-smlua_text_utils_dialog_replace(DIALOG_011, 1, 1, 90, 75, "   YES     NO")
-smlua_text_utils_dialog_replace(DIALOG_012, 1, 1, 90, 75, "   YES     NO")
-smlua_text_utils_dialog_replace(DIALOG_013, 1, 1, 90, 75, "   YES     NO")
-smlua_text_utils_dialog_replace(DIALOG_014, 1, 1, 90, 75, "   YES     NO")
-smlua_text_utils_dialog_replace(DIALOG_025, 1, 1, 145, 75, "3")
-smlua_text_utils_dialog_replace(DIALOG_026, 1, 1, 145, 75, "8")
-smlua_text_utils_dialog_replace(DIALOG_027, 1, 1, 145, 75, "30")
-smlua_text_utils_dialog_replace(DIALOG_028, 1, 1, 145, 75, "50")
-smlua_text_utils_dialog_replace(DIALOG_029, 1, 1, 145, 75, "70")
-smlua_text_utils_dialog_replace(DIALOG_055, 1, 1, 90, 75, "   GO!     NO")
-smlua_text_utils_dialog_replace(DIALOG_079, 1, 1, 90, 75, "   YES     NO")
-smlua_text_utils_dialog_replace(DIALOG_164, 1, 1, 90, 75, "   GO!     NO")
+-- Названия красивых русских кнопок для каждого диалога выбора (для дверей nil - там кнопок нет)
+local choice_options = {
+    [DIALOG_005] = {"ТРИ! (СТАРТ)", "НЕ СЕЙЧАС"},
+    [DIALOG_009] = {"ТРИ! (СТАРТ)", "НЕ СЕЙЧАС"},
+    [DIALOG_010] = {"ДА", "НЕТ"},
+    [DIALOG_011] = {"ДА", "НЕТ"},
+    [DIALOG_012] = {"ДА", "НЕТ"},
+    [DIALOG_013] = {"ДА", "НЕТ"},
+    [DIALOG_014] = {"ДА", "НЕ СЕЙЧАС"},
+    [DIALOG_055] = {"МАРШ!", "НЕ ХОЧУ"},
+    [DIALOG_079] = {"ПУСТИТЬ", "ДЕРЖАТЬ"},
+    [DIALOG_164] = {"МАРШ!", "НЕ СЕЙЧАС"}
+}
 
+
+smlua_text_utils_dialog_replace(DIALOG_005, 1, 1, 90, -100, "   GO!     NO")
+smlua_text_utils_dialog_replace(DIALOG_009, 1, 1, 90, -100, "   GO!     NO")
+smlua_text_utils_dialog_replace(DIALOG_010, 1, 1, 90, -100, "   YES     NO")
+smlua_text_utils_dialog_replace(DIALOG_011, 1, 1, 90, -100, "   YES     NO")
+smlua_text_utils_dialog_replace(DIALOG_012, 1, 1, 90, -100, "   YES     NO")
+smlua_text_utils_dialog_replace(DIALOG_013, 1, 1, 90, -100, "   YES     NO")
+smlua_text_utils_dialog_replace(DIALOG_014, 1, 1, 90, -100, "   YES     NO")
+smlua_text_utils_dialog_replace(DIALOG_025, 1, 1, 145, -100, "3")
+smlua_text_utils_dialog_replace(DIALOG_026, 1, 1, 145, -100, "8")
+smlua_text_utils_dialog_replace(DIALOG_027, 1, 1, 145, -100, "30")
+smlua_text_utils_dialog_replace(DIALOG_028, 1, 1, 145, -100, "50")
+smlua_text_utils_dialog_replace(DIALOG_029, 1, 1, 145, -100, "70")
+smlua_text_utils_dialog_replace(DIALOG_055, 1, 1, 90, -100, "   GO!     NO")
+smlua_text_utils_dialog_replace(DIALOG_079, 1, 1, 90, -100, "   YES     NO")
+smlua_text_utils_dialog_replace(DIALOG_164, 1, 1, 90, -100, "   GO!     NO")
+
+-- ==========================================
+-- 4. ДВИЖОК ОТРИСОВКИ НОВОГО РУССКОГО ОКНА
+-- ==========================================
 local active_dialog = nil
 local active_choice_text = nil
 local current_dialog_id = nil
 local current_page = 1
 local page_cooldown = 0
 local wait_for_release = false
-local reopen_cooldown = 0 
+local reopen_cooldown = 0 -- пауза в 0.8 сек после закрытия, чтобы можно было читать заново стоя на месте
 
+-- Переменные для анимации окна и печатной машинки
 local visible_chars = 0
 local anim_timer = 0
 local box_open_progress = 0
 
+-- Определяем имя говорящего и цвет его бирки по ID диалога
 local function get_speaker_info(id)
     if not id then return nil end
 
+    -- Боссы
     if id == DIALOG_017 or id == DIALOG_116 or id == DIALOG_128 then
         return "КОРОЛЬ БОБ-ОМБ", {235, 75, 75}
     elseif id == DIALOG_021 or id == DIALOG_067 or id == DIALOG_090 or id == DIALOG_092 or id == DIALOG_093 or id == DIALOG_119 or id == DIALOG_120 or id == DIALOG_121 or id == DIALOG_163 then
@@ -633,6 +665,7 @@ local function get_speaker_info(id)
     elseif id == DIALOG_150 or id == DIALOG_151 or id == DIALOG_152 then
         return "ВИГГЛЕР", {235, 145, 50}
 
+    -- Союзники и персонажи
     elseif id == DIALOG_020 or id == DIALOG_066 or id == DIALOG_075 or id == DIALOG_161 then
         return "ПРИНЦЕССА ПИЧ", {255, 130, 190}
     elseif id == DIALOG_076 or id == DIALOG_082 or id == DIALOG_083 or id == DIALOG_133 or id == DIALOG_134 or id == DIALOG_135 or id == DIALOG_136 or id == DIALOG_137 or id == DIALOG_154 or id == DIALOG_155 or id == DIALOG_156 then
@@ -654,6 +687,7 @@ local function get_speaker_info(id)
     elseif id == DIALOG_109 or id == DIALOG_110 or id == DIALOG_111 or id == DIALOG_153 then
         return "СНЕГОВИК", {130, 225, 255}
 
+    -- Именные бирки при входе в конкретные миры
     elseif id == DIALOG_000 then
         return "КАРЬЕР БОБ-ОМБОВ", {255, 185, 60}
     elseif id == DIALOG_097 then
@@ -665,12 +699,15 @@ local function get_speaker_info(id)
     elseif id == DIALOG_131 then
         return "БАШНЯ КРЫЛАТОЙ КЕПКИ", {245, 85, 95}
 
+    -- Системные сообщения о звёздах и сохранении
     elseif (id >= DIALOG_010 and id <= DIALOG_014) or (id >= DIALOG_141 and id <= DIALOG_146) then
         return "СИЛА ЗВЁЗД", {255, 215, 65}
 
+    -- Двери замка
     elseif id >= DIALOG_022 and id <= DIALOG_029 then
         return "ДВЕРЬ ЗАМКА", {255, 205, 70}
 
+    -- Все остальные деревянные и каменные таблички
     else
         return "ТАБЛИЧКА", {150, 180, 220}
     end
@@ -699,12 +736,14 @@ end
 
 hook_event(HOOK_ON_DIALOG, function(dialogId)
     if choice_dialogs[dialogId] then
-        active_dialog = nil
-        active_choice_text = choice_dialogs[dialogId]
-        current_dialog_id = dialogId
-        reopen_cooldown = 25
-        visible_chars = 0
-        box_open_progress = 0
+        if reopen_cooldown == 0 then
+            active_dialog = nil
+            active_choice_text = choice_dialogs[dialogId]
+            current_dialog_id = dialogId
+            choice_index = 1
+            visible_chars = 0
+            box_open_progress = 0
+        end
         return
     end
 
@@ -720,7 +759,6 @@ hook_event(HOOK_ON_DIALOG, function(dialogId)
         end
     end
 end)
-
 hook_event(HOOK_BEFORE_MARIO_UPDATE, function(m)
     if m.playerIndex ~= 0 then return end
 
@@ -747,6 +785,30 @@ hook_event(HOOK_BEFORE_MARIO_UPDATE, function(m)
             current_dialog_id = nil
         end
     end
+	
+	    -- Отслеживаем переключение кнопок выбора влево/вправо (синхронно со стандартным курсором N64)
+     if active_choice_text and current_dialog_id and choice_options[current_dialog_id] then
+        if m.controller.stickX < -30 or (m.controller.buttonPressed & L_JPAD) ~= 0 then
+            if choice_index ~= 1 then
+                choice_index = 1
+                play_sound(SOUND_MENU_CHANGE_SELECT, gGlobalSoundSource)
+            end
+        elseif m.controller.stickX > 30 or (m.controller.buttonPressed & R_JPAD) ~= 0 then
+            if choice_index ~= 2 then
+                choice_index = 2
+                play_sound(SOUND_MENU_CHANGE_SELECT, gGlobalSoundSource)
+            end
+        end
+
+        -- При нажатии A или B сразу закрываем окно выбора и ставим защиту от мгновенного повторного открытия
+        if (m.controller.buttonPressed & (A_BUTTON | B_BUTTON)) ~= 0 then
+            active_choice_text = nil
+            current_dialog_id = nil
+            reopen_cooldown = 35
+        end
+    end
+
+
 
     if not active_dialog then return end
 
@@ -826,6 +888,7 @@ local function wrap_text(text, max_width, scale)
     return wrapped
 end
 
+-- Таблица подсветки ключевых игровых слов
 local keyword_highlights = {
     { "Звезд[ауыео]?[ймх]?", {255, 215, 65} },
     { "Силы", {255, 215, 65} },
@@ -839,15 +902,18 @@ local keyword_highlights = {
     { "Боузер[ауом]?", {255, 115, 95} },
     { "Корол[яьюем]+ Боб%-омб[ауом]?", {255, 115, 95} },
     { "Кусакин[ауом]?", {255, 115, 95} },
-    { "Пич", {255, 155, 205} }
+    { "Пич", {255, 155, 205} },
+	{ "%d+", {255, 225, 110} }
 }
 
+-- Отрисовка строки с подсветкой кнопок N64 и ключевых слов
 local function print_colored_line(line, startX, startY, scale, alpha)
     local curX = startX
     local pos = 1
     local len = #line
 
     while pos <= len do
+        -- Ищем ближайшее совпадение: либо кнопку [A], либо ключевое слово
         local best_s, best_e, best_color = nil, nil, nil
 
         local btn_s, btn_e, token = line:find("(%[[ABZRC][^%]]*%])", pos)
@@ -898,30 +964,49 @@ local function print_colored_line(line, startX, startY, scale, alpha)
 end
 
 local last_sound_char = 0
+local closing_text = nil
+local closing_is_choice = false
+local closing_dialog_id = nil
 
 hook_event(HOOK_ON_HUD_RENDER, function()
     if is_game_paused() then return end
 
-    anim_timer = anim_timer + 1
+        anim_timer = anim_timer + 1
     local text = nil
     local is_choice = false
 
     if active_dialog then
         text = dialogs[active_dialog][current_page]
+        closing_text = text
+        closing_is_choice = false
+        closing_dialog_id = current_dialog_id
     elseif active_choice_text then
         text = active_choice_text
         is_choice = true
+        closing_text = text
+        closing_is_choice = true
+        closing_dialog_id = current_dialog_id
     end
 
-    if not text then
-        box_open_progress = 0
-        last_sound_char = 0
-        return
+    if text then
+        -- Плавное раскрытие окна
+        if box_open_progress < 1.0 then
+            box_open_progress = math.min(1.0, box_open_progress + 0.14)
+        end
+    else
+        -- Плавное сворачивание окна при закрытии
+        if box_open_progress > 0 and closing_text then
+            box_open_progress = math.max(0, box_open_progress - 0.18)
+            text = closing_text
+            is_choice = closing_is_choice
+        else
+            closing_text = nil
+            closing_dialog_id = nil
+            last_sound_char = 0
+            return
+        end
     end
 
-    if box_open_progress < 1.0 then
-        box_open_progress = math.min(1.0, box_open_progress + 0.14)
-    end
     local ease = 1 - (1 - box_open_progress) * (1 - box_open_progress)
 
     djui_hud_set_resolution(RESOLUTION_DJUI)
@@ -929,9 +1014,10 @@ hook_event(HOOK_ON_HUD_RENDER, function()
 
     local screenW = djui_hud_get_screen_width()
     local screenH = djui_hud_get_screen_height()
-    local speakerName, accentColor = get_speaker_info(current_dialog_id)
+    local speakerName, accentColor = get_speaker_info(current_dialog_id or closing_dialog_id)
     local is_sign = (speakerName == "ТАБЛИЧКА" or speakerName == "ДВЕРЬ ЗАМКА")
 
+    -- Киношные чёрные полосы сверху и снизу при разговоре с персонажами
     if not is_sign and not is_choice then
         local barH = math.floor(32 * ease)
         djui_hud_set_color(0, 0, 0, math.floor(210 * ease))
@@ -971,15 +1057,19 @@ hook_event(HOOK_ON_HUD_RENDER, function()
     local boxX = (screenW - boxW) / 2
     local boxY = is_choice and 52 or (screenH - boxH - 46)
 
+    -- Внешняя мягкая тень
     djui_hud_set_color(0, 0, 0, math.floor(140 * ease))
     djui_hud_render_rect(boxX + 7, boxY + 7, boxW, boxH)
 
+    -- Основной фон окна
     djui_hud_set_color(12, 15, 24, math.floor(238 * ease))
     djui_hud_render_rect(boxX, boxY, boxW, boxH)
 
+    -- Верхний стеклянный блик
     djui_hud_set_color(accentColor[1], accentColor[2], accentColor[3], math.floor(24 * ease))
     djui_hud_render_rect(boxX, boxY, boxW, 28)
 
+    -- Цветная верхняя грань + тонкая рамка по периметру
     local border = 3
     djui_hud_set_color(accentColor[1], accentColor[2], accentColor[3], math.floor(240 * ease))
     djui_hud_render_rect(boxX, boxY, boxW, border)
@@ -988,6 +1078,7 @@ hook_event(HOOK_ON_HUD_RENDER, function()
     djui_hud_render_rect(boxX, boxY + border, border, boxH - border * 2)
     djui_hud_render_rect(boxX + boxW - border, boxY + border, border, boxH - border * 2)
 
+    -- Декоративные уголки-акценты по 4 углам рамки
     local cornerSize = 8
     djui_hud_set_color(accentColor[1], accentColor[2], accentColor[3], math.floor(255 * ease))
     djui_hud_render_rect(boxX, boxY, cornerSize, cornerSize)
@@ -995,6 +1086,7 @@ hook_event(HOOK_ON_HUD_RENDER, function()
     djui_hud_render_rect(boxX, boxY + boxH - cornerSize, cornerSize, cornerSize)
     djui_hud_render_rect(boxX + boxW - cornerSize, boxY + boxH - cornerSize, cornerSize, cornerSize)
 
+    -- Плашка с именем говорящего
     if speakerName and ease > 0.5 then
         local tagScale = 0.95
         local tagW = djui_hud_measure_text(speakerName) * tagScale + 30
@@ -1011,16 +1103,17 @@ hook_event(HOOK_ON_HUD_RENDER, function()
         djui_hud_print_text(speakerName, tagX + 15, tagY + 4, tagScale)
     end
 
-    if ease > 0.6 then
+        if ease > 0.6 then
         local textAlpha = (ease - 0.6) / 0.4
         for i, line in ipairs(shown_lines) do
             print_colored_line(line, boxX + 32, boxY + 26 + (i - 1) * lineSpacing, scale, textAlpha)
         end
 
-        if not is_choice then
+         if not is_choice and active_dialog then
             local total_pages = #dialogs[active_dialog]
             local footerScale = 1.0
             local footerY = boxY + boxH - 42
+
 
             if total_pages > 1 then
                 djui_hud_set_color(160, 175, 195, math.floor(220 * textAlpha))
@@ -1048,12 +1141,57 @@ hook_event(HOOK_ON_HUD_RENDER, function()
                 local my = footerY + 10 - bounce
                 djui_hud_render_rect(mx, my, 10, 10)
             end
+        else
+            -- Отрисовка наших русских кнопок выбора внизу экрана
+            local opts = current_dialog_id and choice_options[current_dialog_id]
+            if opts then
+                local btnW = 290
+                local btnH = 64
+                local gap = 50
+                local totalW = btnW * 2 + gap
+                local startX = (screenW - totalW) / 2
+                local btnY = screenH - 135
+
+                for idx = 1, 2 do
+                    local is_sel = (choice_index == idx)
+                    local bx = startX + (idx - 1) * (btnW + gap)
+                    local by = is_sel and (btnY - 4) or btnY
+                    local bColor = is_sel and accentColor or {110, 120, 140}
+
+                    djui_hud_set_color(0, 0, 0, math.floor(150 * textAlpha))
+                    djui_hud_render_rect(bx + 5, by + 5, btnW, btnH)
+
+                    djui_hud_set_color(is_sel and 22 or 12, is_sel and 28 or 15, is_sel and 42 or 24, math.floor(240 * textAlpha))
+                    djui_hud_render_rect(bx, by, btnW, btnH)
+
+                    local bBorder = is_sel and 3 or 2
+                    djui_hud_set_color(bColor[1], bColor[2], bColor[3], math.floor((is_sel and 255 or 90) * textAlpha))
+                    djui_hud_render_rect(bx, by, btnW, bBorder)
+                    djui_hud_render_rect(bx, by + btnH - bBorder, btnW, bBorder)
+                    djui_hud_render_rect(bx, by, bBorder, btnH)
+                    djui_hud_render_rect(bx + btnW - bBorder, by, bBorder, btnH)
+
+                    local btnScale = is_sel and 1.25 or 1.15
+                    local label = is_sel and ("> " .. opts[idx] .. " <") or opts[idx]
+                    local lw = djui_hud_measure_text(label) * btnScale
+                    local lx = bx + (btnW - lw) / 2
+                    local ly = by + (btnH - 36 * btnScale) / 2
+
+                    djui_hud_set_color(0, 0, 0, math.floor(210 * textAlpha))
+                    djui_hud_print_text(label, lx + 2, ly + 2, btnScale)
+                    djui_hud_set_color(is_sel and 255 or 175, is_sel and 255 or 185, is_sel and 255 or 200, math.floor(255 * textAlpha))
+                    djui_hud_print_text(label, lx, ly, btnScale)
+                end
+            end
         end
     end
 end)
 
 
-local welcome_timer = 360 
+-- ==========================================
+-- 5. ПРИВЕТСТВЕННОЕ ОКНО В ЕДИНОМ СТИЛЕ
+-- ==========================================
+local welcome_timer = 360 -- 6 секунд при 60 FPS
 
 hook_event(HOOK_ON_HUD_RENDER, function()
     if welcome_timer <= 0 or is_game_paused() then return end
@@ -1094,6 +1232,7 @@ hook_event(HOOK_ON_HUD_RENDER, function()
     djui_hud_render_rect(boxX, boxY + 4, 2, boxH - 6)
     djui_hud_render_rect(boxX + boxW - 2, boxY + 4, 2, boxH - 6)
 
+    -- Декоративные золотые уголки на приветственной плашке
     local cornerSize = 8
     djui_hud_set_color(255, 205, 55, textAlpha)
     djui_hud_render_rect(boxX, boxY, cornerSize, cornerSize)
