@@ -6,6 +6,15 @@
 
 В стандартном движке диалогов Super Mario 64 нет поддержки кириллицы. Чтобы не ломать шрифты подменой картинок, мод перехватывает игровые диалоги и выводит поверх экрана альтернативное окно через встроенный HUD игры (`djui_hud`) с нормальной поддержкой UTF-8. Переведены все 15 основных уровней, названия звёзд, секретные локации, сюжетные диалоги, таблички и окна выбора.
 
+## Скриншоты
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6ca5e934-5376-4a26-b083-ca5ba624eb92" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2a095a64-7807-4206-a97d-ce91c5eeaa35" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9053716d-c1b9-4299-855b-35f93e0baf20" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/fe00098e-7c35-4f3c-8cc0-6337dd483111" />
+
+
+
 ## Установка
 
 1. Скачайте файл `main.lua` из этого репозитория.
