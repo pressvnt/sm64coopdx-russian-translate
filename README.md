@@ -8,16 +8,16 @@
 
 ## Скриншоты
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/866be460-4ee3-4126-9c1e-b87dab3819e1" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ca172b9e-ecd7-4cd1-8052-70340fb54ffe" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/dfbfb1a8-0e36-45c1-b5b7-25a85decd2be" />
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9520aa91-862a-418a-826f-4c7919d3ae5f" />
-
-
-
-
-
-
+<table>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/866be460-4ee3-4126-9c1e-b87dab3819e1" width="100%"></td>
+    <td><img src="https://github.com/user-attachments/assets/ca172b9e-ecd7-4cd1-8052-70340fb54ffe" width="100%"></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/dfbfb1a8-0e36-45c1-b5b7-25a85decd2be" width="100%"></td>
+    <td><img src="https://github.com/user-attachments/assets/9520aa91-862a-418a-826f-4c7919d3ae5f" width="100%"></td>
+  </tr>
+</table>
 
 ## Установка
 
